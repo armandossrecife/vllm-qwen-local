@@ -2,12 +2,15 @@
 
 Arquivos: `docker-compose.yml`, `.env` (perfis de modelo), `teste_chat.py`.
 
-Passo a passo completo: veja a resposta do Claude ou siga os comandos abaixo.
+Passo a passo básico
 
+```
     docker run --rm --gpus all ubuntu nvidia-smi        # GPU visível no Docker?
     docker compose up -d && docker compose logs -f vllm # espere "Application startup complete"
     curl -s localhost:8000/v1/models -H "Authorization: Bearer troque-esta-chave"
     python3 teste_chat.py
+```
+
 
 ## Revisão
 
@@ -19,6 +22,7 @@ docker run --rm --gpus all ubuntu nvidia-smi
 
 Deve mostrar o seguinte resultado: 
 
+```
 Unable to find image 'ubuntu:latest' locally
 latest: Pulling from library/ubuntu
 061e132f6062: Pull complete 
@@ -46,7 +50,7 @@ Tue Dec  8 14:23:11 2026
 |=========================================================================================|
 |  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
-
+```
 
 ### 2. Instalar o Nvidia container toolkit
 
@@ -132,6 +136,7 @@ INFO[0000] It is recommended that docker daemon be restarted.
 ==> 5/5 Reiniciando o Docker
 
 ==> Teste: GPU visível dentro de um contêiner
+```
 Tue Dec  8 14:26:59 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
@@ -152,7 +157,7 @@ Tue Dec  8 14:26:59 2026
 |=========================================================================================|
 |  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
-
+```
 Pronto: o Docker já enxerga a GPU. Siga com 'docker compose up -d'.
 
 ### 3. Prepara a pasta do vLLM local
@@ -284,6 +289,7 @@ Resultado esperado:
 HTTP 200 — servidor no ar
 
 ==> 2/3 Modelos disponíveis (GET /v1/models)
+```json
 {
     "object": "list",
     "data": [
@@ -314,16 +320,20 @@ HTTP 200 — servidor no ar
         }
     ]
 }
+```
 
 ==> 3/3 Chat (POST /v1/chat/completions)
 Pergunta: Olá! Quem é você?
 
 Resposta:
+```
 Olá! Eu sou um assistente de inteligência artificial criado pela Alibaba Cloud. Meu objetivo principal é ajudar e responder às suas perguntas de forma eficaz. Como posso te auxiliar hoje?
 
 Tokens: entrada=37 saída=46 | tempo total: 0.64s | 72.4 tokens/s
 
 Teste concluído com sucesso.
+```
+
 
 ### 6. Testa usando o SDK da OpenAI
 
@@ -368,11 +378,13 @@ Um servidor de inferência de modelos linguísticos (LLM) é uma plataforma ou s
 
 3. **Suporta Escalabilidade**: O objetivo desses servidores é fornecer recursos robustos e escaláveis para análises de grande escala, atendendo às necessidades crescentes de processamento de dados em tempo real e no ambiente virtual.
 
+```
 TTFT: 0.05s | total: 2.84s
 tokens: entrada=45 saída=212 | 76.1 tokens/s
 
 Teste com o SDK concluído.
 Para usar o ambiente no terminal: source /home/armando/Projetos/Soberania/workshop/vllm/vllm-qwen-local/.venv/bin/activate
+```
 
 ### 7. Monitorar o ambiente vLLM 
 
