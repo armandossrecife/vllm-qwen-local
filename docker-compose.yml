@@ -1,0 +1,35 @@
+# vLLM com API compatível com OpenAI para RTX 4060 Laptop (8 GB de VRAM).
+# Uso: docker compose up -d   |   logs: docker compose logs -f vllm
+services:
+  vllm:
+    image: vllm/vllm-openai:${VLLM_TAG:-latest}   # fixe uma versão depois do 1º teste
+    container_name: vllm-qwen
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    ipc: host                                     # memória compartilhada do PyTorch
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}                    # opcional para modelos Qwen públicos
+    volumes:
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface   # pesos baixados uma vez só
+    command:
+      - --model=${MODEL}
+      - --served-model-name=${SERVED_NAME}
+      - --max-model-len=${MAX_MODEL_LEN}
+      - --gpu-memory-utilization=${GPU_UTIL}
+      - --max-num-seqs=${MAX_SEQS}
+      - --api-key=${VLLM_API_KEY}
+      - ${EXTRA_ARGS:---disable-log-requests}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 300s                          # 1ª carga baixa o modelo

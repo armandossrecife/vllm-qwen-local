@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------
+# vllm-qwen-local — arquivos que NÃO devem ir para o GitHub
+# ---------------------------------------------------------------
+
+# Segredos: chave da API do vLLM e token do Hugging Face
+# (versione apenas o modelo .env.exemplo)
+.env
+.env.*
+!.env.exemplo
+*.bak
+.env.bak.*
+
+# Ambiente virtual Python criado por testar-sdk-openai.sh
+.venv/
+venv/
+env/
+
+# Cache e artefatos do Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Pesos de modelos e caches (ficam em ~/.cache/huggingface, mas por garantia)
+.cache/
+huggingface/
+models/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+
+# Logs e saídas de testes/monitoramento
+*.log
+logs/
+resultados/
+metricas-*.txt
+
+# Pacotes gerados para distribuição
+*.zip
+*.tar.gz
+
+# Docker Compose: sobrescritas locais
+docker-compose.override.yml
+compose.override.yml
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
