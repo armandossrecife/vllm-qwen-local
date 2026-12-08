@@ -184,7 +184,7 @@ Modelo configurado: Qwen/Qwen2.5-1.5B-Instruct
 Próximos passos:
 ```
   cd /home/armando/Projetos/Soberania/workshop/vllm/vllm-qwen-local
-  export VLLM_API_KEY=sk-local-3748380e41d8bd94b37a217874b4ee33beb3dc26f2151cf0
+  export VLLM_API_KEY=?
   docker compose up -d && docker compose logs -f vllm
 ```
 
