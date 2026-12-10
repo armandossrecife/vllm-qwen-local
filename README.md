@@ -370,17 +370,26 @@ O fluxo completo aqui contra um servidor simulado com streaming no formato do vL
 Resultado esperado:
 
 ==> 1/4 Ambiente virtual (/home/armando/Projetos/Soberania/workshop/vllm/vllm-qwen-local/.venv)
+```
 Ambiente criado.
+```
+
 
 ==> 2/4 SDK da OpenAI
+```
 openai 3.66.0 instalado.
+```
 
 ==> 3/4 Servidor em http://localhost:8000
+```
 No ar | modelo: qwen | chave: sk-local-374…
+```
 
 ==> 4/4 Executando teste_chat.py (streaming, TTFT e tokens/s)
+```
 Modelos: ['qwen']
 Um servidor de inferência de modelos linguísticos (LLM) é uma plataforma ou sistema que permite a execução e análise de grandes conjuntos de dados textuais usando inteligência artificial. Aqui estão três frases para descrever esses servidores:
+```
 
 1. **Baseada em Processamento de Linguagem Natural**: Os servidores de inferência de LLM são projetados para processar texto com alta eficiência, utilizando técnicas de aprendizado de máquina e linguística avançadas.
 
