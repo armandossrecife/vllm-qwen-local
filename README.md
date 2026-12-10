@@ -72,6 +72,7 @@ NVIDIA GeForce RTX 4060 Laptop GPU, 595.112.07, 8188 MiB
 ==> 2/5 Adicionando o repositório do NVIDIA Container Toolkit
 
 ==> 3/5 Instalando o nvidia-container-toolkit
+```
 Obter:1 file:/var/cudnn-local-repo-ubuntu2404-9.17.0  InRelease [1.572 B]
 Obter:1 file:/var/cudnn-local-repo-ubuntu2404-9.17.0  InRelease [1.572 B]
 Atingido:2 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  InRelease
@@ -127,11 +128,15 @@ Configurando libnvidia-container1:amd64 (1.20.2-1) ...
 Configurando libnvidia-container-tools (1.20.2-1) ...
 Configurando nvidia-container-toolkit (1.20.2-1) ...
 A processar 'triggers' para libc-bin (2.39-0ubuntu8.12) ...
+```
 
 ==> 4/5 Configurando o runtime NVIDIA no Docker
+```
 INFO[0000] Loading config from /etc/docker/daemon.json  
 INFO[0000] Wrote updated config to /etc/docker/daemon.json 
 INFO[0000] It is recommended that docker daemon be restarted. 
+```
+
 
 ==> 5/5 Reiniciando o Docker
 
@@ -167,19 +172,24 @@ $ ./preparar-vllm-local.sh
 ```
 
 ==> 1/3 Conferindo os arquivos em /home/armando/Projetos/Soberania/workshop/vllm/vllm-qwen-local
+```
   ok  docker-compose.yml
   ok  .env
   ok  teste_chat.py
+```
+
 
 ==> 2/3 Criando o cache de modelos ~/.cache/huggingface
 
 ==> 3/3 Configurando a chave da API (VLLM_API_KEY)
+```
 Chave gerada e gravada no .env (cópia anterior em .env.bak.*).
 
 Deseja revisar o .env no nano agora? [s/N] N
 
 Pasta pronta: /home/armando/Projetos/Soberania/workshop/vllm/vllm-qwen-local
 Modelo configurado: Qwen/Qwen2.5-1.5B-Instruct
+```
 
 Próximos passos:
 ```
